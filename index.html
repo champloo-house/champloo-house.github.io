@@ -45,6 +45,18 @@ header .ig{margin-left:auto;font-family:'Poppins',sans-serif;font-size:12px;colo
 .meta{font-size:16px;color:var(--sub);margin-top:4px}
 .btn{display:inline-block;margin-top:12px;padding:12px 24px;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;font-size:17px;border-radius:3px;letter-spacing:.04em}
 .btn:active{background:var(--orange-d)}
+.ev.special{display:block;margin:22px 0 6px;padding:0 0 22px;border-bottom:1px solid var(--line)}
+.ev.special .ph{position:relative;aspect-ratio:16/9;border-radius:4px;background:#e9e4de center/cover no-repeat;overflow:hidden}
+.ev.special .badge{position:absolute;left:12px;top:12px;background:var(--orange);color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;letter-spacing:.18em;padding:5px 10px;border-radius:2px}
+.ev.special .when{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.94);color:var(--ink);font-family:'Poppins',sans-serif;font-weight:800;font-size:20px;line-height:1;padding:8px 12px;border-radius:2px}
+.ev.special .when small{font-weight:600;font-size:12px;letter-spacing:.16em;margin-left:6px;color:var(--sub)}
+.ev.special .when small.sun{color:#c0392b}
+.ev.special .body{padding-top:14px}
+.ev.special .t{font-size:22px;line-height:1.4}
+.ev.special .lead2{font-size:16px;color:var(--ink);margin-top:6px;word-break:auto-phrase}
+.ev.special .note{font-size:16px;color:var(--sub);margin-top:4px;word-break:auto-phrase}
+.ev.special .soon{display:block;text-align:center;margin-top:14px;padding:13px 16px;border:1.5px dashed var(--orange);color:var(--orange-d);font-weight:700;border-radius:3px}
+.ev.special .btn{display:block;text-align:center;padding:14px 24px}
 .soon{display:inline-block;margin-top:12px;padding:10px 0;font-size:16px;color:var(--sub)}
 .empty{padding:28px 0;color:var(--sub)}
 .foot{margin:44px 0 0;padding:26px 0 40px;border-top:1px solid var(--line)}
@@ -112,11 +124,14 @@ header .ig{margin-left:auto;font-family:'Poppins',sans-serif;font-size:12px;colo
    date：開催日（年-月-日） / time：時間 / place：場所 / tag：英字の小さいラベル
    genre：ジャンル（下の GENRES の左側の名前。run / pickle / food / work / party / career）
    luma：ルマのリンク。まだ無いときは "" にすると「申し込みページ準備中」と出ます
+   special:true にすると、写真付きの大きい枠で目立たせます（毎週の朝ラン以外の特別なイベント用）
+     img：写真のファイル / pos：写真のどこを見せるか / lead：ひとこと説明
    開催日が過ぎたイベントは、自動で表示されなくなります */
 const EVENTS = [
   { date:"2026-12-05", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 パノラマ広場・無料", luma:"https://luma.com/a2tpjpyq" },
   { date:"2026-12-12", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 パノラマ広場・無料", luma:"https://luma.com/io6hirv1" },
-  { date:"2026-12-13", genre:"run",    tag:"RUN & GAME",  title:"朝ラン＆ゲーム", time:"9:00〜10:00", place:"代々木公園・無料", luma:"" },
+  { date:"2026-12-13", genre:"run",    tag:"RUN FOR IT",  title:"代々木公園逃走中", time:"9:00〜10:00", place:"代々木公園・無料", luma:"",
+    special:true, img:"img/ev-tosochu.jpg", pos:"center 40%", lead:"ハンターから逃げきれるか。公園を走り回るゲーム会です。今回がはじめての開催です。", note:"※ テレビ番組とは関係のない、手作りのイベントです。" },
   { date:"2026-12-19", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 パノラマ広場・無料", luma:"https://luma.com/kpvx3fly" },
   { date:"2026-12-26", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 パノラマ広場・無料", luma:"https://luma.com/ur7jd8nv" },
   { date:"2027-01-02", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 パノラマ広場・無料", luma:"https://luma.com/ckw4y5lz" },
@@ -124,7 +139,8 @@ const EVENTS = [
   { date:"2027-01-16", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 パノラマ広場・無料", luma:"https://luma.com/7bwk27hm" },
   { date:"2027-01-23", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 パノラマ広場・無料", luma:"https://luma.com/75pcmd2f" },
   { date:"2027-01-30", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 パノラマ広場・無料", luma:"https://luma.com/c79nviom" },
-  { date:"2027-01-30", genre:"pickle", tag:"PICKLEBALL",  title:"ピックルボール", time:"16:00〜17:00", place:"pickle9 青山パークナイン店・3,000円・定員8名", luma:"https://luma.com/xdfowcv4" },
+  { date:"2027-01-30", genre:"pickle", tag:"PICKLEBALL",  title:"ピックルボール", time:"16:00〜17:00", place:"pickle9 青山パークナイン店・3,000円・定員8名", luma:"https://luma.com/xdfowcv4",
+    special:true, img:"img/ev-pickle-aoyama.jpg", pos:"center", lead:"青山の屋内コートで、みんなでピックルボール。はじめての方もすぐにできます。" },
 ];
 
 /* ジャンルの表示名。ALWAYS のジャンルは、イベントが無くてもプルダウンにいつも出ます。
@@ -216,10 +232,20 @@ function renderList(){
     const key = y + "-" + m;
     if (key !== cur) { if (cur) html += "</section>"; html += `<section class="month"><h2>${MONTH[m-1]}<span>${y}年${m}月</span></h2>`; cur = key; }
     const wd = new Date(Date.UTC(y, m-1, d)).getUTCDay();
+    const cta = e.luma ? `<a class="btn" href="${esc(e.luma)}" target="_blank" rel="noopener">申し込む</a>` : `<span class="soon">申し込みページ準備中</span>`;
+    if (e.special) {
+      const cta = e.luma ? `<a class="btn" href="${esc(e.luma)}" target="_blank" rel="noopener">申し込む</a>` : `<span class="soon">申し込み受付は近日はじまります</span>`;
+      html += `<div class="ev special"><div class="ph" style="background-image:url('${esc(e.img)}');background-position:${esc(e.pos||"center")}">
+        <span class="badge">SPECIAL</span><span class="when">${m}.${pad(d)}<small class="${wd===0?"sun":""}">${WD[wd]}</small></span></div>
+        <div class="body"><div class="tag">${esc(e.tag)}</div><div class="t">${esc(e.title)}</div>
+        ${e.lead ? `<p class="lead2">${esc(e.lead)}</p>` : ""}${e.note ? `<p class="note">${esc(e.note)}</p>` : ""}
+        <div class="meta">${esc(e.time)}｜${esc(e.place)}</div>${cta}</div></div>`;
+      continue;
+    }
     html += `<div class="ev"><div class="d">${m}.${pad(d)}<small class="${wd===0?"sun":""}">${WD[wd]}</small></div><div>
       <div class="tag">${esc(e.tag)}</div><div class="t">${esc(e.title)}</div>
       <div class="meta">${esc(e.time)}｜${esc(e.place)}</div>
-      ${e.luma ? `<a class="btn" href="${esc(e.luma)}" target="_blank" rel="noopener">申し込む</a>` : `<span class="soon">申し込みページ準備中</span>`}
+      ${cta}
     </div></div>`;
   }
   root.innerHTML = html + "</section>";
