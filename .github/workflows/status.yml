@@ -1,0 +1,19 @@
+# ルマの申し込み状況を30分ごとに調べて status.json を更新する
+name: update-status
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/update_status.py
+      - run: |
+          git config user.name "status-bot"
+          git config user.email "status-bot@users.noreply.github.com"
+          git add status.json
+          git diff --cached --quiet || (git commit -m "update status" && git push)
