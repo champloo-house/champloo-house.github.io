@@ -2,285 +2,255 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CHAMPLOO HOUSE｜イベント一覧</title>
-<meta name="description" content="CHAMPLOO HOUSE のこれからのイベント一覧。申し込みは各イベントのページから。">
+<meta name="description" content="CHAMPLOO HOUSE のこれからのイベント一覧。ラン・ピックルボール・逃走中など。申し込みは各イベントのページから。">
+<meta name="theme-color" content="#F5EFE8">
 <link rel="icon" href="img/champloo-house-logo.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:title" content="CHAMPLOO HOUSE｜イベント一覧">
 <meta property="og:description" content="CHAMPLOO HOUSE のこれからのイベント。申し込みは各イベントのページから。">
-<!-- og:image は公開URLの完全なアドレスにする -->
 <meta property="og:image" content="https://champloo-house.github.io/img/run.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1d1b19;--sub:#6b6560;--line:#e7e2dc;--bg:#faf8f5;--orange:#E66B2B;--orange-d:#c9571c}
+:root{
+  --ink:#2B1C14;        /* 文字（こげ茶） */
+  --sub:#7A6A5F;
+  --bg:#F5EFE8;         /* 画面の地（クリーム） */
+  --card:#FCFAF7;
+  --line:#E8DFD5;
+  --orange:#E66B2B;     /* ロゴのオレンジ */
+  --orange-d:#B8501A;
+  --open:#F6C2A2;       /* 募集中 */
+  --few:#B8501A;        /* 残りわずか */
+  --full:#E7DED3;       /* 満員・受付終了 */
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:560px;margin:0 auto;padding:0 20px}
-header{padding:28px 0 18px;display:flex;align-items:center;gap:12px}
-header img{width:44px;height:44px;border-radius:50%}
-header .name{font-family:'Poppins',sans-serif;font-weight:600;font-size:16px;letter-spacing:.05em;white-space:nowrap}
-@media (max-width:359px){header .ig{display:none}}
-header .ig{margin-left:auto;font-family:'Poppins',sans-serif;font-size:12px;color:var(--sub);text-decoration:none;white-space:nowrap}
-.hero{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/3;background:#e9e4de}
-.hero .photos{position:absolute;inset:0}
-.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 6s ease-out}
-.slide.on{opacity:1;transform:scale(1)}
-.dots{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:0;z-index:1}
-.dots button{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
-.dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 3px rgba(0,0,0,.35)}
-.dots button[aria-current="true"]::before{background:#fff}
-@media (prefers-reduced-motion:reduce){.slide{transition:opacity .3s;transform:none}.slide.on{transform:none}}
-.lead{font-size:16px;color:var(--sub);margin:18px 0 6px}
-.month{margin-top:34px}
-.month h2{font-family:'Poppins',sans-serif;font-weight:800;font-size:26px;letter-spacing:.01em;display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
-.month h2 span{font-family:'Noto Sans JP',sans-serif;font-weight:500;font-size:14px;color:var(--sub)}
-.ev{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
-.d{font-family:'Poppins',sans-serif;font-weight:800;font-size:26px;line-height:1}
-.d small{display:block;font-weight:500;font-size:12px;letter-spacing:.2em;color:var(--sub);margin-top:6px}
-.d small.sun{color:#c0392b}
-.tag{font-family:'Poppins',sans-serif;font-weight:600;font-size:12px;letter-spacing:.18em;color:var(--orange)}
-.t{font-weight:700;font-size:17px;line-height:1.45;margin-top:2px}
-.meta{font-size:16px;color:var(--sub);margin-top:4px}
-.btn{display:inline-block;margin-top:12px;padding:12px 24px;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;font-size:17px;border-radius:3px;letter-spacing:.04em}
-.btn:active{background:var(--orange-d)}
-.ev.special{display:block;margin:22px 0 6px;padding:0 0 22px;border-bottom:1px solid var(--line)}
-.ev.special .ph{position:relative;aspect-ratio:16/9;border-radius:4px;background:#e9e4de center/cover no-repeat;overflow:hidden}
-.ev.special .badge{position:absolute;left:12px;top:12px;background:var(--orange);color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;letter-spacing:.18em;padding:5px 10px;border-radius:2px}
-.ev.special .when{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.94);color:var(--ink);font-family:'Poppins',sans-serif;font-weight:800;font-size:20px;line-height:1;padding:8px 12px;border-radius:2px}
-.ev.special .when small{font-weight:600;font-size:12px;letter-spacing:.16em;margin-left:6px;color:var(--sub)}
-.ev.special .when small.sun{color:#c0392b}
-.ev.special .body{padding-top:14px}
-.ev.special .t{font-size:22px;line-height:1.4}
-.ev.special .lead2{font-size:16px;color:var(--ink);margin-top:6px;word-break:auto-phrase}
-.ev.special .note{font-size:16px;color:var(--sub);margin-top:4px;word-break:auto-phrase}
-.ev.special .soon{display:block;text-align:center;margin-top:14px;padding:13px 16px;border:1.5px dashed var(--orange);color:var(--orange-d);font-weight:700;border-radius:3px}
-.ev.special .btn{display:block;text-align:center;padding:14px 24px}
-.soon{display:inline-block;margin-top:12px;padding:10px 0;font-size:16px;color:var(--sub)}
-.empty{padding:28px 0;color:var(--sub)}
-.foot{margin:44px 0 0;padding:26px 0 40px;border-top:1px solid var(--line)}
-.foot h3{font-size:17px;font-weight:700}
-.foot p{font-size:16px;color:var(--sub);margin-top:4px}
-.line{display:inline-block;margin-top:12px;padding:11px 20px;border:2px solid var(--ink);text-decoration:none;font-weight:700;font-size:16px;border-radius:3px}
-.copy{font-family:'Poppins',sans-serif;font-size:12px;color:var(--sub);margin-top:30px;letter-spacing:.06em}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:Mulish,"Zen Kaku Gothic New",system-ui,sans-serif;color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;
+  /* パソコンで見たときの左右の背景 */
+  background:linear-gradient(115deg,#8E3A14 0%,#D9622A 30%,#F2A77C 62%,#FBE3D2 100%) fixed;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.app{max-width:440px;min-height:100vh;margin:0 auto;background:var(--bg);padding:0 20px calc(120px + env(safe-area-inset-bottom))}
+
+header{display:flex;align-items:center;justify-content:center;gap:10px;padding:22px 0 18px}
+header img{width:34px;height:34px}
+header h1{font-weight:700;font-size:17px;letter-spacing:.14em;white-space:nowrap}
+.lead{font-size:15px;color:var(--sub);text-align:center;margin:-4px 0 18px}
+
 /* 絞り込み */
-.filter{margin-top:26px}
-.flabel{font-family:'Poppins',sans-serif;font-weight:600;font-size:12px;letter-spacing:.18em;color:var(--sub);margin:18px 0 8px}
-.select{position:relative}
-.select select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;height:52px;padding:0 44px 0 16px;cursor:pointer}
-.select select:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
-.select::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);pointer-events:none}
-.cal{background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 10px 10px}
-.cal-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px}
-.cal-head b{font-family:'Poppins',sans-serif;font-weight:700;font-size:16px;letter-spacing:.04em}
-.cal-head b span{font-family:'Noto Sans JP',sans-serif;font-weight:500;font-size:14px;color:var(--sub);margin-left:6px}
-.nav{font:inherit;font-size:20px;line-height:1;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:50%}
-.nav:disabled{color:#d3cdc6;cursor:default}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
-.wd{font-family:'Poppins',sans-serif;font-size:11px;color:var(--sub);padding:4px 0;letter-spacing:.06em}
-.wd.sun{color:#c0392b}
-.day{font:inherit;font-family:'Poppins',sans-serif;font-size:16px;height:44px;border:0;background:none;color:#cfc9c2;position:relative;border-radius:50%;cursor:default}
-.day.has{color:var(--ink);font-weight:600;cursor:pointer}
-.day.has::after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--orange)}
-.day.sel{background:var(--orange);color:#fff}
-.day.sel::after{background:#fff}
-.status{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;font-size:16px;color:var(--sub)}
-#count b{color:var(--ink);font-weight:700;white-space:nowrap}
-.clear{font:inherit;font-size:16px;color:var(--ink);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:10px 0;white-space:nowrap}
+.filters{display:flex;align-items:center;gap:6px;margin-left:-20px}
+.chips{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 4px 2px 20px;scroll-padding:0 20px}
+.chips::-webkit-scrollbar{display:none}
+/* 右に続きがあるときだけ、右はしをうすくする */
+.chips.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+.chip{flex:none;height:44px;padding:0 15px;border:0;border-radius:999px;background:var(--card);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chip:focus-visible,.check input:focus-visible+span,.card:focus-visible,.nav a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.bar{margin:12px 0 12px}
+.count{font-size:13px;color:var(--sub)}
+.count b{color:var(--ink);font-size:15px;font-weight:700;margin:0 1px}
+.check{flex:none;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px;white-space:nowrap}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.check span{width:20px;height:20px;border:1.5px solid var(--ink);border-radius:5px;display:grid;place-items:center;background:var(--card)}
+.check input:checked+span{background:var(--ink)}
+.check input:checked+span::after{content:"";width:5px;height:10px;border:solid var(--bg);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+
+/* イベントのカード */
+.list{display:flex;flex-direction:column;gap:12px}
+.card{display:block;background:var(--card);border-radius:20px;padding:22px 22px 20px;transition:transform .15s ease}
+a.card:active{transform:scale(.985)}
+@media (hover:hover){a.card:hover{background:#fff}}
+.ph{aspect-ratio:16/9;border-radius:14px;background:#e9e1d8 center/cover no-repeat;margin:-8px -8px 16px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.when{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;font-size:14px;line-height:1.5;padding-top:3px}
+.when span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.when svg{width:13px;height:13px;color:var(--orange)}
+.badge{flex:none;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:.04em;white-space:nowrap}
+.b-open{background:var(--open);color:var(--ink)}
+.b-few{background:var(--few);color:#fff}
+.b-full,.b-closed,.b-soon{background:var(--full);color:var(--ink)}
+.title{font-size:20px;font-weight:700;line-height:1.4;margin-top:12px;word-break:auto-phrase}
+.place{display:flex;align-items:flex-start;gap:6px;font-size:15px;color:var(--sub);margin-top:8px;word-break:auto-phrase}
+.place svg{flex:none;width:13px;height:13px;color:var(--orange);margin-top:6px}
+.desc{font-size:15px;margin-top:10px;text-wrap:pretty}
+.note{font-size:12px;color:var(--sub);margin-top:4px}
+.card.is-full .title,.card.is-closed .title{color:var(--sub)}
+.empty{background:var(--card);border-radius:20px;padding:28px 22px;font-size:14px;color:var(--sub);text-align:center}
+
+.foot{margin-top:36px;text-align:center}
+.foot p{font-size:14px;color:var(--sub)}
+.foot .line{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;height:48px;padding:0 26px;border-radius:999px;border:1.5px solid var(--ink);font-weight:700;font-size:15px}
+.copy{font-size:11px;letter-spacing:.14em;color:var(--sub);margin-top:28px}
+
+/* 下のメニュー */
+.nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(400px,calc(100% - 28px));
+  display:flex;justify-content:space-around;background:rgba(252,250,247,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-radius:999px;box-shadow:0 6px 24px rgba(43,28,20,.12);padding:6px 10px;z-index:5}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:6px 4px;font-size:10px;font-weight:600;color:var(--sub);border-radius:999px}
+.nav a[aria-current="page"]{color:var(--orange-d)}
+.nav svg{width:22px;height:22px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="app">
   <header>
-    <img src="img/champloo-house-logo.png" alt="CHAMPLOO HOUSE">
-    <div class="name">CHAMPLOO HOUSE</div>
-    <a class="ig" href="https://www.instagram.com/champloo_house/">@champloo_house</a>
+    <img src="img/champloo-house-mark.png" alt="">
+    <h1>CHAMPLOO HOUSE</h1>
   </header>
+  <p class="lead">はじめての方・おひとりでの参加も大歓迎です</p>
 
-  <div class="hero" id="hero"></div>
-  <p class="lead">気になるイベントの「申し込む」から、ルマ（申し込みページ）で参加登録ができます。はじめての方・お一人での参加も大歓迎です。</p>
-
-  <div class="filter">
-    <p class="flabel">GENRE ｜ ジャンル</p>
-    <div class="select"><select id="genre" aria-label="ジャンルをえらぶ"></select></div>
-    <p class="flabel" id="dateLabel">DATE ｜ 日付</p>
-    <div class="cal" id="cal"></div>
-    <div class="status"><span id="count"></span><button class="clear" id="clear" type="button" hidden>絞り込みをやめる</button></div>
+  <div class="filters">
+    <div class="chips" id="chips" role="group" aria-label="ジャンルで絞り込む"></div>
+    <label class="check"><input type="checkbox" id="openOnly"><span></span>募集中</label>
   </div>
+  <p class="bar"><span class="count" id="count" role="status"></span></p>
 
-  <div id="list"></div>
+  <main class="list" id="list"></main>
 
   <div class="foot">
-    <h3>新しいイベントのお知らせはLINEで</h3>
-    <p>イベントが決まったら、LINEグループでいちばん早くお知らせします。</p>
-    <a class="line" href="https://line.me/ti/g/nZDrueS-Gb">LINEグループに参加する</a>
+    <p>新しいイベントは、LINEグループでいちばん早くお知らせします。</p>
+    <a class="line" href="https://line.me/ti/g/nZDrueS-Gb" target="_blank" rel="noopener">LINEグループに参加する</a>
     <p class="copy">© CHAMPLOO HOUSE</p>
   </div>
 </div>
 
+<nav class="nav" aria-label="メニュー">
+  <a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>イベント</a>
+  <a href="https://www.instagram.com/champloo_house/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+  <a href="https://line.me/ti/g/nZDrueS-Gb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4C7 4 3 7.2 3 11.1c0 3.5 3.1 6.4 7.4 7l-.4 2.6c-.1.4.3.7.7.5 2.9-1.6 7.3-4.6 9-7.4.8-1.2 1.3-2.5 1.3-3.7C21 7.2 17 4 12 4Z"/></svg>LINE</a>
+</nav>
+
 <script>
 /* ===== イベントの一覧（ここを書きかえる） =====
-   date：開催日（年-月-日） / time：時間 / place：場所 / tag：英字の小さいラベル
-   genre：ジャンル（下の GENRES の左側の名前。run / pickle / food / work / party / career / fitness）
-   luma：ルマのリンク。まだ無いときは "" にすると「申し込みページ準備中」と出ます
-   special:true にすると、写真付きの大きい枠で目立たせます（毎週の朝ラン以外の特別なイベント用）
-     img：写真のファイル / pos：写真のどこを見せるか / lead：ひとこと説明
-   開催日が過ぎたイベントは、自動で表示されなくなります */
+   date：開催日（年-月-日） / time：はじまる時間 / end：終わる時間
+   genre：run（Run） / pickle（Pickle） / other（Other：逃走中・HYROX など）
+   place：場所 / fee：参加費（無料・3,000円 など）
+   luma：ルマのリンク。まだ無いときは "" にすると「準備中」と出ます
+   status：申し込み状況を手で決めたいときだけ書く（open＝募集中 / few＝残りわずか / full＝満員 / closed＝受付終了 / soon＝準備中）
+           書かなければ、ルマの状況（status.json・GitHub Actions が30分ごとに自動更新）で決まります
+           ※ status.json はボットが書きかえるので、手元から上げ直さないこと
+   img：写真のファイル（朝ラン以外の特別なイベントは写真を入れる） / pos：写真のどこを見せるか
+   desc：ひとこと説明 / note：小さい注意書き
+   終わる時間を過ぎたイベントは、自動で表示されなくなります */
 const EVENTS = [
-  { date:"2026-12-05", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 原宿門前の時計台・無料", luma:"https://luma.com/a2tpjpyq" },
-  { date:"2026-12-12", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 原宿門前の時計台・無料", luma:"https://luma.com/io6hirv1" },
-  { date:"2026-12-13", genre:"run",    tag:"RUN FOR IT",  title:"代々木公園逃走中", time:"9:00〜10:00", place:"代々木公園 原宿門前の時計台・無料", luma:"https://luma.com/ryq32tge",
-    special:true, img:"img/ev-tosochu.jpg", pos:"center 40%", lead:"ハンターから逃げきれるか。公園を走り回るゲーム会です。今回がはじめての開催です。", note:"※ テレビ番組とは関係のない、手作りのイベントです。" },
-  { date:"2026-12-19", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 原宿門前の時計台・無料", luma:"https://luma.com/kpvx3fly" },
-  { date:"2026-12-26", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 原宿門前の時計台・無料", luma:"https://luma.com/ur7jd8nv" },
-  { date:"2027-01-02", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 原宿門前の時計台・無料", luma:"https://luma.com/ckw4y5lz" },
-  { date:"2027-01-09", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 原宿門前の時計台・無料", luma:"https://luma.com/duzzhj5a" },
-  { date:"2027-01-09", genre:"fitness", tag:"HYROX", title:"HYROX体験会", time:"17:00〜18:00", place:"赤坂 BOND GYM・4,500円・定員14名", luma:"https://luma.com/yr4uy2h7",
-    special:true, img:"img/ev-hyrox.jpg", pos:"center", lead:"流行りのHYROXを、ジムのコーチが一から教えます。体力に自信がなくてもOKです。", note:"※ 終わったあとは、行ける人だけでご飯に行きます（参加は自由）。" },
-  { date:"2027-01-16", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 原宿門前の時計台・無料", luma:"https://luma.com/7bwk27hm" },
-  { date:"2027-01-23", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 原宿門前の時計台・無料", luma:"https://luma.com/75pcmd2f" },
-  { date:"2027-01-30", genre:"run",    tag:"MORNING RUN", title:"代々木公園朝ラン", time:"8:00〜9:00", place:"代々木公園 原宿門前の時計台・無料", luma:"https://luma.com/c79nviom" },
-  { date:"2027-01-30", genre:"pickle", tag:"PICKLEBALL",  title:"ピックルボールイベント", time:"16:00〜17:00", place:"pickle9 青山パークナイン店・3,000円・定員8名", luma:"https://luma.com/xdfowcv4",
-    special:true, img:"img/ev-pickle-aoyama.jpg", pos:"center", lead:"テニス・卓球・バドミントンの要素を組み合わせた、アメリカ発祥のラケットスポーツ。板状の「パドル」と、穴のあいたボールで打ち合います。運動が苦手でも大丈夫です。" },
+  { date:"2026-12-12", time:"8:00",  end:"9:00",  genre:"run",     title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/io6hirv1" },
+  { date:"2026-12-13", time:"9:00",  end:"10:00", genre:"other",   title:"代々木公園逃走中", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/ryq32tge",
+    img:"img/ev-tosochu.jpg", pos:"center 40%", desc:"ハンターから逃げきれるか。公園を走り回るゲーム会です。今回がはじめての開催です。", note:"※ テレビ番組とは関係のない、手作りのイベントです。" },
+  { date:"2026-12-19", time:"8:00",  end:"9:00",  genre:"run",     title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/kpvx3fly" },
+  { date:"2026-12-26", time:"8:00",  end:"9:00",  genre:"run",     title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/ur7jd8nv" },
+  { date:"2027-01-02", time:"8:00",  end:"9:00",  genre:"run",     title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/ckw4y5lz" },
+  { date:"2027-01-09", time:"8:00",  end:"9:00",  genre:"run",     title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/duzzhj5a" },
+  { date:"2027-01-09", time:"17:00", end:"18:00", genre:"other",   title:"HYROX体験会", place:"赤坂 BOND GYM", fee:"4,500円・定員14名", luma:"https://luma.com/yr4uy2h7",
+    img:"img/ev-hyrox.jpg", pos:"center", desc:"流行りのHYROXを、ジムのコーチが一から教えます。体力に自信がなくてもOKです。", note:"※ 終わったあとは、行ける人だけでご飯に行きます（参加は自由）。" },
+  { date:"2027-01-16", time:"8:00",  end:"9:00",  genre:"run",     title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/7bwk27hm" },
+  { date:"2027-01-23", time:"8:00",  end:"9:00",  genre:"run",     title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/75pcmd2f" },
+  { date:"2027-01-30", time:"8:00",  end:"9:00",  genre:"run",     title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/c79nviom" },
+  { date:"2027-01-30", time:"16:00", end:"17:00", genre:"pickle",  title:"ピックルボールイベント", place:"pickle9 青山パークナイン店", fee:"3,000円・定員8名", luma:"https://luma.com/xdfowcv4",
+    img:"img/ev-pickle-aoyama.jpg", pos:"center", desc:"テニス・卓球・バドミントンを組み合わせた、アメリカ発祥のラケットスポーツ。板状の「パドル」と、穴のあいたボールで打ち合います。運動が苦手でも大丈夫です。" },
 ];
 
-/* ジャンルの表示名。ALWAYS のジャンルは、イベントが無くてもプルダウンにいつも出ます。
-   ほかのジャンルは、これからのイベントがあるときだけ出ます。
-   新しいジャンルを足すときは、ここにも1つ足す（ここに無い名前はプルダウンに出ません） */
-const GENRES = { run:"ランニング", pickle:"ピックルボール", food:"ご飯会", party:"タコパ", work:"作業会・読書会", career:"キャリア", fitness:"フィットネス" };
-const ALWAYS = ["run","pickle","food"];
+/* 絞り込みのボタン（左から順に並びます。イベントが無いジャンルも出ます） */
+const GENRES = [["","All"],["run","Run"],["pickle","Pickle"],["other","Other"]];
+const STATUS = { open:"募集中", few:"残りわずか", full:"満員", closed:"受付終了", soon:"準備中" };
+/* ルマの状況。GitHub のファイルを直接読む（Pages の作り直しを待たずに最新になる）。読めなければ同じフォルダの status.json */
+const STATUS_URLS = ["https://raw.githubusercontent.com/champloo-house/champloo-house.github.io/main/status.json", "status.json"];
 
-/* 上の写真（順番に切りかわります）。pos は写真のどこを中心に見せるか */
-const SLIDES = [
-  { src:"img/run.jpg",           pos:"center 40%" },
-  { src:"img/slide-pickle.jpg",  pos:"center" },
-  { src:"img/slide-dinner.jpg",  pos:"center" },
-];
-
-const WD = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
-const MONTH = ["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const pad = n => String(n).padStart(2,"0");
-const startKey = e => e.date + e.time.split("〜")[0].padStart(5,"0");
-// 日本時間の今日（これより前の日付は出さない）
-const today = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
-const upcoming = EVENTS.filter(e => e.date >= today).sort((a,b) => startKey(a).localeCompare(startKey(b)));
-
-const state = { genre:"", day:"", ym:"" };
+const WD = ["日","月","火","水","木","金","土"];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
+const startKey = e => e.date + e.time.padStart(5,"0");
+// 日本時間で「いま」。終わる時間（無ければその日の終わり）を過ぎたイベントは出さない
+const nowJST = () => new Date(Date.now() + 9*3600e3).toISOString().slice(0,16).replace("T"," ");
+const endKey = e => e.date + " " + (e.end || "23:59").padStart(5,"0");
+let upcoming = [];
+const refresh = () => { const n = nowJST(); upcoming = EVENTS.filter(e => endKey(e) > n).sort((a,b) => startKey(a).localeCompare(startKey(b))); };
 
-// ジャンルのプルダウン
-const genreKeys = Object.keys(GENRES).filter(g => ALWAYS.includes(g) || upcoming.some(e => e.genre === g));
-$("genre").innerHTML = [["","すべてのジャンル"], ...genreKeys.map(g => [g, GENRES[g]])].map(([k,l]) => `<option value="${k}">${esc(l)}</option>`).join("");
-function renderGenres(){ $("genre").value = state.genre; }
-$("genre").addEventListener("change", ev => {
-  state.genre = ev.target.value;
-  // 選んだ日がそのジャンルに無ければ、日付の選択は外す
-  if (state.day && !shown().length) state.day = "";
-  if (!state.day) fitMonth();
-  render();
-});
-
-// カレンダー
-// カレンダーで動ける範囲は、選んでいるジャンルの「いちばん近いイベントの月」〜「最後のイベントの月」
-const inGenre = () => upcoming.filter(e => !state.genre || e.genre===state.genre);
-const firstYM = () => (inGenre()[0] || {date:today}).date.slice(0,7);
-const lastYM = () => { const g = inGenre(); return (g[g.length-1] || {date:today}).date.slice(0,7); };
-// 表示中の月にそのジャンルのイベントが無ければ、いちばん近いイベントの月へ
-function fitMonth(){ if (!state.ym || !inGenre().some(e => e.date.startsWith(state.ym))) state.ym = firstYM(); }
-const shiftYM = (ym, d) => { let [y,m] = ym.split("-").map(Number); m += d; if (m<1){m=12;y--} if (m>12){m=1;y++} return y+"-"+pad(m); };
-function renderCal(){
-  const [y,m] = state.ym.split("-").map(Number);
-  const days = new Set(inGenre().map(e => e.date));
-  const first = new Date(Date.UTC(y,m-1,1)).getUTCDay();
-  const last = new Date(Date.UTC(y,m,0)).getUTCDate();
-  let h = `<div class="cal-head"><button type="button" class="nav" id="prev" aria-label="前の月" ${state.ym<=firstYM()?"disabled":""}>‹</button>
-    <b>${MONTH[m-1]}<span>${y}年${m}月</span></b>
-    <button type="button" class="nav" id="next" aria-label="次の月" ${state.ym>=lastYM()?"disabled":""}>›</button></div><div class="grid">`;
-  h += WD.map((w,i) => `<div class="wd${i===0?" sun":""}">${w.slice(0,1)}</div>`).join("");
-  for (let i=0;i<first;i++) h += "<span></span>";
-  for (let d=1; d<=last; d++){
-    const ds = `${y}-${pad(m)}-${pad(d)}`, has = days.has(ds);
-    h += has
-      ? `<button type="button" class="day has${state.day===ds?" sel":""}" data-d="${ds}" aria-pressed="${state.day===ds}" aria-label="${m}月${d}日のイベント">${d}</button>`
-      : `<span class="day" aria-hidden="true">${d}</span>`;
-  }
-  $("cal").innerHTML = h + "</div>";
+let live = null;   // ルマの状況（読み込み前は null）
+const slug = e => (e.luma.match(/luma\.com\/([\w-]+)/) || [])[1];
+// 状況が分からないとき（読み込み中・読めなかった）は "" ＝ バッジを出さない
+function statusOf(e){
+  if (!e.luma) return "soon";
+  if (STATUS[e.status]) return e.status;
+  const s = live && live[slug(e)] && live[slug(e)].status;
+  return STATUS[s] ? s : "";
 }
-$("cal").addEventListener("click", ev => {
-  if (ev.target.closest("#prev")) { state.ym = shiftYM(state.ym,-1); renderCal(); return; }
-  if (ev.target.closest("#next")) { state.ym = shiftYM(state.ym, 1); renderCal(); return; }
-  const b = ev.target.closest(".day.has"); if (!b) return;
-  state.day = state.day === b.dataset.d ? "" : b.dataset.d;   // もう一度押すと外れる
-  render();
-});
-$("clear").addEventListener("click", () => { state.genre=""; state.day=""; fitMonth(); render(); });
+// 「募集中」の絞り込み：満員・受付終了・準備中は外す（状況が分からない回は残す）
+const isOpen = e => !["full","closed","soon"].includes(statusOf(e));
 
-const shown = () => upcoming.filter(e => (!state.genre || e.genre===state.genre) && (!state.day || e.date===state.day));
+const state = { genre:"", openOnly:false };
+const shown = () => upcoming.filter(e => (!state.genre || e.genre === state.genre) && (!state.openOnly || isOpen(e)));
 
-function renderList(){
-  const list = shown(), root = $("list");
-  if (!upcoming.length) { root.innerHTML = '<p class="empty">いま募集中のイベントはありません。新しいお知らせはLINEグループでお届けします。</p>'; return; }
-  if (!list.length) {
-    root.innerHTML = (state.genre && !inGenre().length)
-      ? `<p class="empty">${esc(GENRES[state.genre])}は、いま募集中の回がありません。決まったらLINEグループでお知らせします。</p>`
-      : '<p class="empty">この条件のイベントはありません。ほかのジャンルや日付もご覧ください。</p>';
-    return;
-  }
-  let cur = "", html = "";
-  for (const e of list) {
-    const [y,m,d] = e.date.split("-").map(Number);
-    const key = y + "-" + m;
-    if (key !== cur) { if (cur) html += "</section>"; html += `<section class="month"><h2>${MONTH[m-1]}<span>${y}年${m}月</span></h2>`; cur = key; }
-    const wd = new Date(Date.UTC(y, m-1, d)).getUTCDay();
-    const cta = e.luma ? `<a class="btn" href="${esc(e.luma)}" target="_blank" rel="noopener">申し込む</a>` : `<span class="soon">申し込みページ準備中</span>`;
-    if (e.special) {
-      const cta = e.luma ? `<a class="btn" href="${esc(e.luma)}" target="_blank" rel="noopener">申し込む</a>` : `<span class="soon">申し込み受付は近日はじまります</span>`;
-      html += `<div class="ev special"><div class="ph" style="background-image:url('${esc(e.img)}');background-position:${esc(e.pos||"center")}">
-        <span class="badge">SPECIAL</span><span class="when">${m}.${pad(d)}<small class="${wd===0?"sun":""}">${WD[wd]}</small></span></div>
-        <div class="body"><div class="tag">${esc(e.tag)}</div><div class="t">${esc(e.title)}</div>
-        ${e.lead ? `<p class="lead2">${esc(e.lead)}</p>` : ""}${e.note ? `<p class="note">${esc(e.note)}</p>` : ""}
-        <div class="meta">${esc(e.time)}｜${esc(e.place)}</div>${cta}</div></div>`;
-      continue;
-    }
-    html += `<div class="ev"><div class="d">${m}.${pad(d)}<small class="${wd===0?"sun":""}">${WD[wd]}</small></div><div>
-      <div class="tag">${esc(e.tag)}</div><div class="t">${esc(e.title)}</div>
-      <div class="meta">${esc(e.time)}｜${esc(e.place)}</div>
-      ${cta}
-    </div></div>`;
-  }
-  root.innerHTML = html + "</section>";
+const ICON_CLOCK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5" stroke-linecap="round"/></svg>';
+const ICON_PIN = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.3a5 5 0 0 0-5 5c0 3.6 5 8.4 5 8.4s5-4.8 5-8.4a5 5 0 0 0-5-5Zm0 6.9a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8Z"/></svg>';
+
+function card(e){
+  const [y,m,d] = e.date.split("-").map(Number);
+  const wd = WD[new Date(Date.UTC(y,m-1,d)).getUTCDay()];
+  const st = statusOf(e);
+  const inner = `
+    ${e.img ? `<div class="ph" style="background-image:url('${esc(e.img)}');background-position:${esc(e.pos||"center")}" aria-hidden="true"></div>` : ""}
+    <div class="top">
+      <span class="when"><span>${m}/${d} (${wd})</span><span>${ICON_CLOCK}${esc(e.time)}${e.end ? "〜" + esc(e.end) : ""}</span></span>
+      ${st ? `<span class="badge b-${st}">${STATUS[st]}</span>` : ""}
+    </div>
+    <h2 class="title">${esc(e.title)}</h2>
+    <div class="place">${ICON_PIN}<span>${esc(e.place)}${e.fee ? "・" + esc(e.fee) : ""}</span></div>
+    ${e.desc ? `<p class="desc">${esc(e.desc)}</p>` : ""}${e.note ? `<p class="note">${esc(e.note)}</p>` : ""}`;
+  return e.luma
+    ? `<a class="card is-${st || "unknown"}" href="${esc(e.luma)}" target="_blank" rel="noopener">${inner}</a>`
+    : `<div class="card is-${st}">${inner}</div>`;
 }
 
+// ジャンルのボタンは最初に1回だけ作る（押したときは選択の印だけ変える）
+$("chips").innerHTML = GENRES.map(([k,l]) => `<button type="button" class="chip" data-g="${k}" aria-pressed="false">${l}</button>`).join("");
+const chips = $("chips");
+const fade = () => chips.classList.toggle("more", chips.scrollLeft + chips.clientWidth < chips.scrollWidth - 4);
+chips.addEventListener("scroll", fade, { passive:true });
+addEventListener("resize", fade);
+
+let lastHTML = "";
 function render(){
-  renderGenres(); renderCal(); renderList();
-  const noneInGenre = !inGenre().length;
-  $("cal").hidden = noneInGenre; $("dateLabel").hidden = noneInGenre;
-  const filtered = state.genre || state.day;
-  const [,m,d] = state.day ? state.day.split("-").map(Number) : [];
-  const parts = [state.genre && GENRES[state.genre], state.day && `${m}月${d}日`].filter(Boolean);
-  $("count").innerHTML = filtered ? `${esc(parts.join("・"))}：<b>${shown().length}件</b>` : `これからのイベント：<b>${upcoming.length}件</b>`;
-  $("clear").hidden = !filtered;
+  chips.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === state.genre));
+  const list = shown();
+  $("count").innerHTML = `${state.openOnly ? "募集中" : "これから"}のイベント <b>${list.length}</b>件`;
+  let html;
+  if (list.length) html = list.map(card).join("");
+  else {
+    const g = GENRES.find(x => x[0] === state.genre)[1];
+    html = `<p class="empty">${!upcoming.length ? "いま予定しているイベントはありません。"
+      : state.genre ? `${esc(g)}は、いま${state.openOnly ? "募集中の回" : "予定している回"}がありません。`
+      : "いま募集中のイベントはありません。"}<br>決まったらLINEグループでお知らせします。</p>`;
+  }
+  if (html !== lastHTML) { $("list").innerHTML = html; lastHTML = html; }   // 変わったときだけ書きかえる
+  fade();
 }
-if (!upcoming.length) document.querySelector(".filter").hidden = true;
-fitMonth();
-render();
 
-// 上の写真のスライド
-(function(){
-  const hero = $("hero"); let i = 0, timer;
-  hero.innerHTML = `<div class="photos" role="img" aria-label="CHAMPLOO HOUSE のイベントのイメージ写真（ランニング・ピックルボール・ご飯会）">`
-    + SLIDES.map((s,k) => `<div class="slide${k?"":" on"}" style="background-image:url('${s.src}');background-position:${s.pos}"></div>`).join("") + `</div>`
-    + `<div class="dots">${SLIDES.map((_,k) => `<button type="button" aria-label="${k+1}枚目の写真" aria-current="${!k}"></button>`).join("")}</div>`;
-  const slides = hero.querySelectorAll(".slide"), dots = hero.querySelectorAll(".dots button");
-  const show = n => { i = (n + SLIDES.length) % SLIDES.length; slides.forEach((s,k) => s.classList.toggle("on", k===i)); dots.forEach((d,k) => d.setAttribute("aria-current", k===i)); };
-  // 「視差効果を減らす」の設定の人には自動で切りかえない（点を押したときだけ）
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || SLIDES.length < 2;
-  const start = () => { clearInterval(timer); if (!still) timer = setInterval(() => show(i+1), 4000); };
-  dots.forEach((d,k) => d.addEventListener("click", () => { show(k); start(); }));
-  document.addEventListener("visibilitychange", () => document.hidden ? clearInterval(timer) : start());
-  start();
+chips.addEventListener("click", ev => {
+  const b = ev.target.closest(".chip"); if (!b) return;
+  state.genre = b.dataset.g; render();
+});
+$("openOnly").addEventListener("change", ev => { state.openOnly = ev.target.checked; render(); });
+document.querySelector('.nav a[aria-current="page"]').addEventListener("click", ev => { ev.preventDefault(); scrollTo({top:0, behavior:"smooth"}); });
+// ページに戻ってきたら、終わったイベントを消す
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { refresh(); render(); } });
+
+refresh();
+render();
+(async () => {
+  for (const u of STATUS_URLS) {
+    try {
+      const r = await fetch(u, { cache:"no-store" });
+      if (r.ok) { live = (await r.json()).events || {}; render(); return; }
+    } catch (_) {}
+  }
 })();
 </script>
 </body>
