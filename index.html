@@ -3,255 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>CHAMPLOO HOUSE｜イベント一覧</title>
-<meta name="description" content="CHAMPLOO HOUSE のこれからのイベント一覧。ラン・ピックルボール・逃走中など。申し込みは各イベントのページから。">
+<title>CHAMPLOO HOUSE</title>
+<meta name="description" content="CHAMPLOO HOUSE のイベント一覧とメンバーのページ。ラン・ピックルボールなど。">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#F5EFE8">
 <link rel="icon" href="img/champloo-house-logo.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta property="og:title" content="CHAMPLOO HOUSE｜イベント一覧">
+<meta property="og:title" content="CHAMPLOO HOUSE">
 <meta property="og:description" content="CHAMPLOO HOUSE のこれからのイベント。申し込みは各イベントのページから。">
 <meta property="og:image" content="https://champloo-house.github.io/img/run.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#2B1C14;        /* 文字（こげ茶） */
-  --sub:#7A6A5F;
-  --bg:#F5EFE8;         /* 画面の地（クリーム） */
-  --card:#FCFAF7;
-  --line:#E8DFD5;
-  --orange:#E66B2B;     /* ロゴのオレンジ */
-  --orange-d:#B8501A;
-  --open:#F6C2A2;       /* 募集中 */
-  --few:#B8501A;        /* 残りわずか */
-  --full:#E7DED3;       /* 満員・受付終了 */
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  font-family:Mulish,"Zen Kaku Gothic New",system-ui,sans-serif;color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;
-  /* パソコンで見たときの左右の背景 */
-  background:linear-gradient(115deg,#8E3A14 0%,#D9622A 30%,#F2A77C 62%,#FBE3D2 100%) fixed;
-  min-height:100vh;
-}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit}
-.app{max-width:440px;min-height:100vh;margin:0 auto;background:var(--bg);padding:0 20px calc(120px + env(safe-area-inset-bottom))}
-
-header{display:flex;align-items:center;justify-content:center;gap:10px;padding:22px 0 18px}
-header img{width:34px;height:34px}
-header h1{font-weight:700;font-size:17px;letter-spacing:.14em;white-space:nowrap}
-.lead{font-size:15px;color:var(--sub);text-align:center;margin:-4px 0 18px}
-
-/* 絞り込み */
-.filters{display:flex;align-items:center;gap:6px;margin-left:-20px}
-.chips{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 4px 2px 20px;scroll-padding:0 20px}
-.chips::-webkit-scrollbar{display:none}
-/* 右に続きがあるときだけ、右はしをうすくする */
-.chips.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
-.chip{flex:none;height:44px;padding:0 15px;border:0;border-radius:999px;background:var(--card);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.chip:focus-visible,.check input:focus-visible+span,.card:focus-visible,.nav a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
-.bar{margin:12px 0 12px}
-.count{font-size:13px;color:var(--sub)}
-.count b{color:var(--ink);font-size:15px;font-weight:700;margin:0 1px}
-.check{flex:none;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px;white-space:nowrap}
-.check input{position:absolute;opacity:0;width:1px;height:1px}
-.check span{width:20px;height:20px;border:1.5px solid var(--ink);border-radius:5px;display:grid;place-items:center;background:var(--card)}
-.check input:checked+span{background:var(--ink)}
-.check input:checked+span::after{content:"";width:5px;height:10px;border:solid var(--bg);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
-
-/* イベントのカード */
-.list{display:flex;flex-direction:column;gap:12px}
-.card{display:block;background:var(--card);border-radius:20px;padding:22px 22px 20px;transition:transform .15s ease}
-a.card:active{transform:scale(.985)}
-@media (hover:hover){a.card:hover{background:#fff}}
-.ph{aspect-ratio:16/9;border-radius:14px;background:#e9e1d8 center/cover no-repeat;margin:-8px -8px 16px}
-.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.when{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;font-size:14px;line-height:1.5;padding-top:3px}
-.when span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.when svg{width:13px;height:13px;color:var(--orange)}
-.badge{flex:none;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:.04em;white-space:nowrap}
-.b-open{background:var(--open);color:var(--ink)}
-.b-few{background:var(--few);color:#fff}
-.b-full,.b-closed,.b-soon{background:var(--full);color:var(--ink)}
-.title{font-size:20px;font-weight:700;line-height:1.4;margin-top:12px;word-break:auto-phrase}
-.place{display:flex;align-items:flex-start;gap:6px;font-size:15px;color:var(--sub);margin-top:8px;word-break:auto-phrase}
-.place svg{flex:none;width:13px;height:13px;color:var(--orange);margin-top:6px}
-.desc{font-size:15px;margin-top:10px;text-wrap:pretty}
-.note{font-size:12px;color:var(--sub);margin-top:4px}
-.card.is-full .title,.card.is-closed .title{color:var(--sub)}
-.empty{background:var(--card);border-radius:20px;padding:28px 22px;font-size:14px;color:var(--sub);text-align:center}
-
-.foot{margin-top:36px;text-align:center}
-.foot p{font-size:14px;color:var(--sub)}
-.foot .line{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;height:48px;padding:0 26px;border-radius:999px;border:1.5px solid var(--ink);font-weight:700;font-size:15px}
-.copy{font-size:11px;letter-spacing:.14em;color:var(--sub);margin-top:28px}
-
-/* 下のメニュー */
-.nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(400px,calc(100% - 28px));
-  display:flex;justify-content:space-around;background:rgba(252,250,247,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border-radius:999px;box-shadow:0 6px 24px rgba(43,28,20,.12);padding:6px 10px;z-index:5}
-.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:6px 4px;font-size:10px;font-weight:600;color:var(--sub);border-radius:999px}
-.nav a[aria-current="page"]{color:var(--orange-d)}
-.nav svg{width:22px;height:22px}
-@media (prefers-reduced-motion:reduce){.card{transition:none}}
-</style>
+<link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
-<div class="app">
-  <header>
-    <img src="img/champloo-house-mark.png" alt="">
-    <h1>CHAMPLOO HOUSE</h1>
+<div class="app" id="app">
+  <header class="top-bar">
+    <a class="brand" href="#home"><img src="img/champloo-house-mark.png" alt=""><span>CHAMPLOO HOUSE</span></a>
+    <button class="icon-btn gear" id="gear" type="button" aria-label="設定" hidden></button>
   </header>
-  <p class="lead">はじめての方・おひとりでの参加も大歓迎です</p>
-
-  <div class="filters">
-    <div class="chips" id="chips" role="group" aria-label="ジャンルで絞り込む"></div>
-    <label class="check"><input type="checkbox" id="openOnly"><span></span>募集中</label>
-  </div>
-  <p class="bar"><span class="count" id="count" role="status"></span></p>
-
-  <main class="list" id="list"></main>
-
-  <div class="foot">
-    <p>新しいイベントは、LINEグループでいちばん早くお知らせします。</p>
-    <a class="line" href="https://line.me/ti/g/nZDrueS-Gb" target="_blank" rel="noopener">LINEグループに参加する</a>
-    <p class="copy">© CHAMPLOO HOUSE</p>
-  </div>
+  <main id="view"></main>
 </div>
 
-<nav class="nav" aria-label="メニュー">
-  <a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>イベント</a>
-  <a href="https://www.instagram.com/champloo_house/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
-  <a href="https://line.me/ti/g/nZDrueS-Gb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4C7 4 3 7.2 3 11.1c0 3.5 3.1 6.4 7.4 7l-.4 2.6c-.1.4.3.7.7.5 2.9-1.6 7.3-4.6 9-7.4.8-1.2 1.3-2.5 1.3-3.7C21 7.2 17 4 12 4Z"/></svg>LINE</a>
+<nav class="nav" id="nav" aria-label="メニュー">
+  <a href="#home" data-tab="home" aria-label="ホーム"></a>
+  <a href="#events" data-tab="events" aria-label="イベント一覧"></a>
+  <a href="#me" data-tab="me" aria-label="マイページ"></a>
 </nav>
 
-<script>
-/* ===== イベントの一覧（ここを書きかえる） =====
-   date：開催日（年-月-日） / time：はじまる時間 / end：終わる時間
-   genre：run（Run） / pickle（Pickle） / other（Other：逃走中・HYROX など）
-   place：場所 / fee：参加費（無料・3,000円 など）
-   luma：ルマのリンク。まだ無いときは "" にすると「準備中」と出ます
-   status：申し込み状況を手で決めたいときだけ書く（open＝募集中 / few＝残りわずか / full＝満員 / closed＝受付終了 / soon＝準備中）
-           書かなければ、ルマの状況（status.json・GitHub Actions が30分ごとに自動更新）で決まります
-           ※ status.json はボットが書きかえるので、手元から上げ直さないこと
-   img：写真のファイル（朝ラン以外の特別なイベントは写真を入れる） / pos：写真のどこを見せるか
-   desc：ひとこと説明 / note：小さい注意書き
-   終わる時間を過ぎたイベントは、自動で表示されなくなります */
-const EVENTS = [
-  { date:"2026-12-12", time:"8:00",  end:"9:00",  genre:"run",     title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/io6hirv1" },
-  { date:"2026-12-13", time:"9:00",  end:"10:00", genre:"other",   title:"代々木公園逃走中", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/ryq32tge",
-    img:"img/ev-tosochu.jpg", pos:"center 40%", desc:"ハンターから逃げきれるか。公園を走り回るゲーム会です。今回がはじめての開催です。", note:"※ テレビ番組とは関係のない、手作りのイベントです。" },
-  { date:"2026-12-19", time:"8:00",  end:"9:00",  genre:"run",     title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/kpvx3fly" },
-  { date:"2026-12-26", time:"8:00",  end:"9:00",  genre:"run",     title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/ur7jd8nv" },
-  { date:"2027-01-02", time:"8:00",  end:"9:00",  genre:"run",     title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/ckw4y5lz" },
-  { date:"2027-01-09", time:"8:00",  end:"9:00",  genre:"run",     title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/duzzhj5a" },
-  { date:"2027-01-09", time:"17:00", end:"18:00", genre:"other",   title:"HYROX体験会", place:"赤坂 BOND GYM", fee:"4,500円・定員14名", luma:"https://luma.com/yr4uy2h7",
-    img:"img/ev-hyrox.jpg", pos:"center", desc:"流行りのHYROXを、ジムのコーチが一から教えます。体力に自信がなくてもOKです。", note:"※ 終わったあとは、行ける人だけでご飯に行きます（参加は自由）。" },
-  { date:"2027-01-16", time:"8:00",  end:"9:00",  genre:"run",     title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/7bwk27hm" },
-  { date:"2027-01-23", time:"8:00",  end:"9:00",  genre:"run",     title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/75pcmd2f" },
-  { date:"2027-01-30", time:"8:00",  end:"9:00",  genre:"run",     title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/c79nviom" },
-  { date:"2027-01-30", time:"16:00", end:"17:00", genre:"pickle",  title:"ピックルボールイベント", place:"pickle9 青山パークナイン店", fee:"3,000円・定員8名", luma:"https://luma.com/xdfowcv4",
-    img:"img/ev-pickle-aoyama.jpg", pos:"center", desc:"テニス・卓球・バドミントンを組み合わせた、アメリカ発祥のラケットスポーツ。板状の「パドル」と、穴のあいたボールで打ち合います。運動が苦手でも大丈夫です。" },
-];
+<div class="sheet-wrap" id="sheet" hidden><div class="sheet-bg" data-close></div><div class="sheet" role="dialog" aria-modal="true" id="sheetBody"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-/* 絞り込みのボタン（左から順に並びます。イベントが無いジャンルも出ます） */
-const GENRES = [["","All"],["run","Run"],["pickle","Pickle"],["other","Other"]];
-const STATUS = { open:"募集中", few:"残りわずか", full:"満員", closed:"受付終了", soon:"準備中" };
-/* ルマの状況。GitHub のファイルを直接読む（Pages の作り直しを待たずに最新になる）。読めなければ同じフォルダの status.json */
-const STATUS_URLS = ["https://raw.githubusercontent.com/champloo-house/champloo-house.github.io/main/status.json", "status.json"];
-
-const WD = ["日","月","火","水","木","金","土"];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const $ = id => document.getElementById(id);
-const startKey = e => e.date + e.time.padStart(5,"0");
-// 日本時間で「いま」。終わる時間（無ければその日の終わり）を過ぎたイベントは出さない
-const nowJST = () => new Date(Date.now() + 9*3600e3).toISOString().slice(0,16).replace("T"," ");
-const endKey = e => e.date + " " + (e.end || "23:59").padStart(5,"0");
-let upcoming = [];
-const refresh = () => { const n = nowJST(); upcoming = EVENTS.filter(e => endKey(e) > n).sort((a,b) => startKey(a).localeCompare(startKey(b))); };
-
-let live = null;   // ルマの状況（読み込み前は null）
-const slug = e => (e.luma.match(/luma\.com\/([\w-]+)/) || [])[1];
-// 状況が分からないとき（読み込み中・読めなかった）は "" ＝ バッジを出さない
-function statusOf(e){
-  if (!e.luma) return "soon";
-  if (STATUS[e.status]) return e.status;
-  const s = live && live[slug(e)] && live[slug(e)].status;
-  return STATUS[s] ? s : "";
-}
-// 「募集中」の絞り込み：満員・受付終了・準備中は外す（状況が分からない回は残す）
-const isOpen = e => !["full","closed","soon"].includes(statusOf(e));
-
-const state = { genre:"", openOnly:false };
-const shown = () => upcoming.filter(e => (!state.genre || e.genre === state.genre) && (!state.openOnly || isOpen(e)));
-
-const ICON_CLOCK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5" stroke-linecap="round"/></svg>';
-const ICON_PIN = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.3a5 5 0 0 0-5 5c0 3.6 5 8.4 5 8.4s5-4.8 5-8.4a5 5 0 0 0-5-5Zm0 6.9a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8Z"/></svg>';
-
-function card(e){
-  const [y,m,d] = e.date.split("-").map(Number);
-  const wd = WD[new Date(Date.UTC(y,m-1,d)).getUTCDay()];
-  const st = statusOf(e);
-  const inner = `
-    ${e.img ? `<div class="ph" style="background-image:url('${esc(e.img)}');background-position:${esc(e.pos||"center")}" aria-hidden="true"></div>` : ""}
-    <div class="top">
-      <span class="when"><span>${m}/${d} (${wd})</span><span>${ICON_CLOCK}${esc(e.time)}${e.end ? "〜" + esc(e.end) : ""}</span></span>
-      ${st ? `<span class="badge b-${st}">${STATUS[st]}</span>` : ""}
-    </div>
-    <h2 class="title">${esc(e.title)}</h2>
-    <div class="place">${ICON_PIN}<span>${esc(e.place)}${e.fee ? "・" + esc(e.fee) : ""}</span></div>
-    ${e.desc ? `<p class="desc">${esc(e.desc)}</p>` : ""}${e.note ? `<p class="note">${esc(e.note)}</p>` : ""}`;
-  return e.luma
-    ? `<a class="card is-${st || "unknown"}" href="${esc(e.luma)}" target="_blank" rel="noopener">${inner}</a>`
-    : `<div class="card is-${st}">${inner}</div>`;
-}
-
-// ジャンルのボタンは最初に1回だけ作る（押したときは選択の印だけ変える）
-$("chips").innerHTML = GENRES.map(([k,l]) => `<button type="button" class="chip" data-g="${k}" aria-pressed="false">${l}</button>`).join("");
-const chips = $("chips");
-const fade = () => chips.classList.toggle("more", chips.scrollLeft + chips.clientWidth < chips.scrollWidth - 4);
-chips.addEventListener("scroll", fade, { passive:true });
-addEventListener("resize", fade);
-
-let lastHTML = "";
-function render(){
-  chips.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === state.genre));
-  const list = shown();
-  $("count").innerHTML = `${state.openOnly ? "募集中" : "これから"}のイベント <b>${list.length}</b>件`;
-  let html;
-  if (list.length) html = list.map(card).join("");
-  else {
-    const g = GENRES.find(x => x[0] === state.genre)[1];
-    html = `<p class="empty">${!upcoming.length ? "いま予定しているイベントはありません。"
-      : state.genre ? `${esc(g)}は、いま${state.openOnly ? "募集中の回" : "予定している回"}がありません。`
-      : "いま募集中のイベントはありません。"}<br>決まったらLINEグループでお知らせします。</p>`;
-  }
-  if (html !== lastHTML) { $("list").innerHTML = html; lastHTML = html; }   // 変わったときだけ書きかえる
-  fade();
-}
-
-chips.addEventListener("click", ev => {
-  const b = ev.target.closest(".chip"); if (!b) return;
-  state.genre = b.dataset.g; render();
-});
-$("openOnly").addEventListener("change", ev => { state.openOnly = ev.target.checked; render(); });
-document.querySelector('.nav a[aria-current="page"]').addEventListener("click", ev => { ev.preventDefault(); scrollTo({top:0, behavior:"smooth"}); });
-// ページに戻ってきたら、終わったイベントを消す
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { refresh(); render(); } });
-
-refresh();
-render();
-(async () => {
-  for (const u of STATUS_URLS) {
-    try {
-      const r = await fetch(u, { cache:"no-store" });
-      if (r.ok) { live = (await r.json()).events || {}; render(); return; }
-    } catch (_) {}
-  }
-})();
-</script>
+<script src="vendor/supabase.js"></script>
+<script src="vendor/qrcode.min.js"></script>
+<script src="vendor/jsQR.min.js"></script>
+<script src="events.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
