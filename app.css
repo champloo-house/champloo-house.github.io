@@ -43,6 +43,7 @@ h2.sec:first-child{margin-top:18px}
 .social{display:flex;gap:2px;margin-right:-10px}
 .social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
 .social svg{width:24px;height:24px}
+.social a[aria-label^="LINE"] svg{width:30px;height:30px}
 .about p{font-size:15px}
 .pill-link{display:flex;align-items:center;justify-content:center;position:relative;height:48px;margin-top:18px;border:1.5px solid var(--ink);border-radius:999px;font-weight:600;font-size:15px}
 .pill-link svg{position:absolute;right:20px;width:18px;height:18px}
