@@ -2,7 +2,7 @@
 
 使い方:  python3 tools/update_status.py
 GitHub Actions（.github/workflows/status.yml）が30分ごとにこれを動かす。
-index.html の EVENTS にある luma.com のリンクを自動で拾うので、ここは書きかえ不要。
+events.js の EVENTS にある luma.com のリンクを自動で拾うので、ここは書きかえ不要。
 """
 import json
 import pathlib
@@ -41,7 +41,7 @@ def judge(d: dict) -> dict:
 
 
 def main() -> None:
-    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    html = (ROOT / "events.js").read_text(encoding="utf-8")
     slugs = sorted(set(re.findall(r"https://luma\.com/([A-Za-z0-9_-]+)", html)))
     out = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "events": {}}
     old = {}
