@@ -1,4 +1,4 @@
-/* CHAMPLOO HOUSE メンバーアプリ
+/* Champloo House メンバーアプリ
    画面：#home（ランキング）/ #events（イベント一覧）/ #me（ログイン・マイページ）
          #edit（プロフィール編集）/ #u/<id>（人のプロフィール）
          #connect/<合言葉>（人のQR：つながる）/ #checkin/<ルマのID>/<合言葉>（会場のQR：参加スタンプ）/ #staff（スタッフ用QR）
@@ -28,6 +28,8 @@ const I = {
   crown:'<svg viewBox="0 0 28 28" fill="currentColor"><path d="M3.5 9.5 9 14l5-8 5 8 5.5-4.5-2 12.5h-17z"/><rect x="5.5" y="22.5" width="17" height="2.5" rx="1"/></svg>',
   clock:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5" stroke-linecap="round"/></svg>',
   pin:'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.3a5 5 0 0 0-5 5c0 3.6 5 8.4 5 8.4s5-4.8 5-8.4a5 5 0 0 0-5-5Zm0 6.9a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8Z"/></svg>',
+  save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>',
+  upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v6.5h14V13"/></svg>',
   close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   gift:'<svg viewBox="0 0 52 52" fill="none" stroke="#2B1C14" stroke-width="2" stroke-linejoin="round"><rect x="8" y="22" width="36" height="24" rx="3" fill="#FCFAF7"/><rect x="5" y="15" width="42" height="8" rx="2" fill="#FCFAF7"/><path d="M22 15h8v31h-8z" fill="#F6C2A2"/><path d="M26 15c-4-7-12-9-13-4s7 5 13 4c6 1 14 1 13-4s-9-3-13 4Z" fill="#F6C2A2"/></svg>',
   google:'<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8Z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9Z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.6l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4Z"/></svg>',
@@ -165,7 +167,7 @@ function viewHome(){
         <a href="https://www.instagram.com/champloo_house/" target="_blank" rel="noopener" aria-label="Instagram（@champloo_house）">${I.ig}</a>
         <a href="https://line.me/ti/g/nZDrueS-Gb" target="_blank" rel="noopener" aria-label="LINEグループ">${I.line}</a>
       </div></div>
-    <p>CHAMPLOO HOUSE（チャンプルーハウス）は、東京でランやピックルボールをいっしょに楽しむコミュニティです。はじめての方も、おひとりでの参加も大歓迎です。</p>
+    <p>Champloo House（チャンプルーハウス）は、東京でランやピックルボールをいっしょに楽しむコミュニティです。はじめての方も、おひとりでの参加も大歓迎です。</p>
     <a class="pill-link" href="https://line.me/ti/g/nZDrueS-Gb" target="_blank" rel="noopener">LINEグループでお知らせを受けとる${I.arrow}</a>
   </section>
 
@@ -209,7 +211,7 @@ function viewEvents(){
   <div class="list" id="evlist"></div>
   <div class="foot"><p>新しいイベントは、LINEグループでいちばん早くお知らせします。</p>
     <a class="btn line foot-line" href="https://line.me/ti/g/nZDrueS-Gb" target="_blank" rel="noopener">LINEグループに参加する</a>
-    <p class="copy">© CHAMPLOO HOUSE</p></div>`;
+    <p class="copy">© Champloo House</p></div>`;
 }
 let lastEv = "";
 function renderEvents(){
@@ -238,7 +240,7 @@ function viewLogin(){
   return `<section class="login">${IN_APP ? `<p class="demo-note" style="margin-bottom:14px">LINE・Instagram の中で開いていると、Googleでログインできません。右上（または右下）のメニューから「Safariで開く」「ブラウザで開く」を選んでください。</p>` : ""}
     <h1>Mix it up<br>with us.</h1>
     <div class="rule"></div>
-    <p class="lead">CHAMPLOO HOUSE で、いろんな人とつながりませんか？</p>
+    <p class="lead">Champloo House で、いろんな人とつながりませんか？</p>
     <button class="btn dark google-btn" type="button" id="google">${I.google}Googleでログイン</button>
     <p class="terms">ログインすると、下の内容に同意したものとみなします<br><a class="tlink" href="terms.html">利用規約</a><a class="tlink" href="privacy.html">プライバシーポリシー</a></p>
   </section>`;
@@ -266,14 +268,14 @@ function stampsHTML(n){
   let h = `<div class="gift">${I.gift}<div><b>${got ? "特典がもらえます。スタッフに見せてください" : `次の特典まであと${left}スタンプ`}</b><span>現在のスタンプ数：${n}個${sheet > 1 ? `（${sheet}枚目のカード）` : ""}</span></div></div><div class="stamp-card"><div class="stamps">`;
   for (let i = 1; i <= STAMP_SLOTS; i++) {
     const on = i <= shown, reward = i % REWARD_EVERY === 0;
-    h += `<div class="st${on ? " on" : ""}${reward && !on ? " reward" : ""}" aria-label="${i}個目${on ? "：スタンプ済み" : ""}${reward ? "（特典）" : ""}">${on ? '<img src="img/champloo-house-mark.png" alt="">' : i}</div>`;
+    h += `<div class="st${on ? " on" : ""}${reward && !on ? " reward" : ""}" aria-label="${i}個目${on ? "：スタンプ済み" : ""}${reward ? "（特典）" : ""}">${on ? '<img src="img/champloo-house-c.png" alt="">' : i}</div>`;
   }
   return h + `</div><p class="stamp-note">イベントの会場でQRを読みこむと、1回参加ごとにスタンプが1つたまります。</p></div>`;
 }
 function pastHTML(){
   if (!S.visits.length) return `<p class="empty">まだ参加したイベントはありません。<br>会場のQRを読みこむと、ここに残ります。</p>`;
   return `<div class="past">${S.visits.map(v => { const e = EVENTS.find(x => slugOf(x) === v.event_slug); if (e) return eventCard(e, { badge:"done", label:"参加済み", noImg:true, short:true, noFee:true });
-    const d = new Date(v.created_at); return `<div class="card is-done"><div class="c-top"><span class="when"><span>${d.getMonth()+1}/${d.getDate()} (${WD[d.getDay()]})</span></span><span class="badge b-done">参加済み</span></div><h3 class="title">CHAMPLOO HOUSE のイベント</h3></div>`; }).join("")}</div>`;
+    const d = new Date(v.created_at); return `<div class="card is-done"><div class="c-top"><span class="when"><span>${d.getMonth()+1}/${d.getDate()} (${WD[d.getDay()]})</span></span><span class="badge b-done">参加済み</span></div><h3 class="title">Champloo House のイベント</h3></div>`; }).join("")}</div>`;
 }
 function profileTop(u, self){
   return `<div class="me-head">
@@ -302,12 +304,58 @@ function bindMe(){
   if (S.booting) return;
   if (!Store.me()) return bindLogin();
   document.querySelectorAll("[data-mt]").forEach(b => b.addEventListener("click", () => { meState.tab = b.dataset.mt; render(); document.querySelector(`[data-mt="${meState.tab}"]`).focus(); }));
-  $("share").addEventListener("click", shareProfile);
+  $("share").addEventListener("click", openShare);
   $("fab").addEventListener("click", () => openQR("scan"));
 }
+/* プロフィールをシェア：その人のページへの QR（人ごとにちがう） */
+const QR_INK = "#285616";
+const profileURL = u => APP_URL + "#u/" + u.id;
+function qrModules(text){ const q = qrcode(0, "M"); q.addData(text); q.make(); return q; }
+function openShare(){
+  const u = Store.me(); if (!u) return;
+  let svg = '<p class="muted">QRコードを作れませんでした。ページを読みこみ直してください。</p>';
+  if (window.qrcode) svg = qrSVG(profileURL(u)).replace(/fill="black"/g, `fill="${QR_INK}"`).replace(/fill="#000000"/g, `fill="${QR_INK}"`);
+  openSheet(`<div class="grab" aria-hidden="true"></div>
+    <div class="share-card"><div class="share-qr">${svg}</div>
+      <p class="share-name">${esc(u.name)}</p>
+      <img class="share-logo" src="img/champloo-house-wordmark.png" alt="Champloo House"></div>
+    <div class="share-acts">
+      <button type="button" id="saveQR"><span class="ic">${I.save}</span>画像を保存</button>
+      <button type="button" id="shareLink"><span class="ic">${I.upload}</span>リンクをシェア</button>
+    </div>
+    <button class="btn line" type="button" data-close>閉じる</button>`, null, "プロフィールをシェア");
+  $("saveQR").addEventListener("click", saveShareImage);
+  $("shareLink").addEventListener("click", shareProfile);
+}
+function loadImg(src){ return new Promise((ok, ng) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ng; i.src = src; }); }
+function rrect(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r); ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath(); }
+async function saveShareImage(){
+  const u = Store.me(), btn = $("saveQR"); if (!u || !window.qrcode || btn.disabled) return;
+  btn.disabled = true;
+  try {
+    const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#F5EFE8"; ctx.fillRect(0, 0, W, H);
+    const q = qrModules(profileURL(u)), n = q.getModuleCount(), box = 640, bx = (W-box)/2, by = 250;
+    ctx.fillStyle = "#fff"; rrect(ctx, bx, by, box, box, 48); ctx.fill();
+    const pad = 56, cell = (box - pad*2) / n; ctx.fillStyle = QR_INK;
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) ctx.fillRect(Math.floor(bx+pad+k*cell), Math.floor(by+pad+r*cell), Math.ceil(cell), Math.ceil(cell));
+    ctx.fillStyle = "#2B1C14"; ctx.textAlign = "center"; ctx.font = '700 48px Mulish,"Zen Kaku Gothic New",sans-serif';
+    ctx.fillText(u.name, W/2, by + box + 110);
+    const logo = await loadImg("img/champloo-house-wordmark.png"), lw = 460, lh = lw * logo.height / logo.width;
+    ctx.drawImage(logo, (W-lw)/2, by + box + 170, lw, lh);
+    const blob = await new Promise(ok => c.toBlob(ok, "image/png"));
+    const file = new File([blob], "champloo-house-qr.png", { type:"image/png" });
+    if (navigator.canShare && navigator.canShare({ files:[file] })) { try { await navigator.share({ files:[file] }); } catch(_) {} return; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast("画像を保存しました");
+  } catch(_) { toast("画像を作れませんでした"); }
+  finally { if ($("saveQR")) $("saveQR").disabled = false; }
+}
 async function shareProfile(){
-  const u = Store.me(), url = APP_URL + "#u/" + u.id;
-  if (navigator.share) { try { await navigator.share({ title:`${u.name}｜CHAMPLOO HOUSE`, url }); } catch(_) {} return; }
+  const u = Store.me(); if (!u) return; const url = profileURL(u);
+  if (navigator.share) { try { await navigator.share({ title:`${u.name}｜Champloo House`, url }); } catch(_) {} return; }
   try { await navigator.clipboard.writeText(url); toast("プロフィールのリンクをコピーしました"); } catch(_) { prompt("このリンクをコピーしてください", url); }
 }
 function openSettings(){
@@ -491,7 +539,7 @@ function handleQR(text){
   // このアプリ（同じ場所）の QR だけを受けつける
   let h = null;
   try { const u = new URL(String(text)); if (u.origin === location.origin && QR_HASH.test(u.hash)) h = u.hash; } catch(_) {}
-  if (!h) { toast("CHAMPLOO HOUSE のQRではないようです"); if ($("cam")) setTimeout(startCam, 1200); return; }
+  if (!h) { toast("Champloo House のQRではないようです"); if ($("cam")) setTimeout(startCam, 1200); return; }
   closeSheet();
   location.hash = h;
 }

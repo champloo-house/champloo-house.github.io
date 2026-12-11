@@ -28,7 +28,7 @@ button{cursor:pointer}
 /* 上のロゴ */
 .top-bar{position:relative;display:flex;align-items:center;justify-content:center;height:72px}
 .brand{display:flex;align-items:center;gap:10px}
-.brand img{width:32px;height:32px}
+.brand img{height:30px;width:auto;display:block}
 .brand span{font-weight:700;font-size:16px;letter-spacing:.14em;white-space:nowrap}
 .icon-btn{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;border-radius:50%}
 .icon-btn svg{width:24px;height:24px}
@@ -239,7 +239,20 @@ a.card:active{transform:scale(.985)}
 .tlink{border:0;background:none;font-size:12px;font-weight:600;color:var(--ink);margin-right:16px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
 .qr-box .qr svg,.staff .qr svg{image-rendering:pixelated}
 .staff .qr svg{width:240px;height:auto}
-@media (max-width:359px){.brand span{font-size:14px;letter-spacing:.08em}.me-btns .btn{font-size:13px}.gear{right:-10px}}
+@media (max-width:359px){.brand img{height:26px}.me-btns .btn{font-size:13px}.gear{right:-10px}}
 .google-btn{margin-top:28px}
 .google-btn svg{width:26px;height:26px;padding:4px;background:#fff;border-radius:50%}
 .btn:disabled,.edit-bar button:disabled{opacity:.55}
+
+/* プロフィールをシェア */
+.grab{width:40px;height:5px;border-radius:3px;background:#DDD3C8;margin:0 auto 14px}
+.share-card{background:#EFE7DD;border-radius:28px;padding:32px 20px 26px;text-align:center}
+.share-qr{background:#fff;border-radius:20px;width:220px;margin:0 auto;overflow:hidden}
+.share-qr svg{width:100%;height:auto;display:block;image-rendering:pixelated}
+.share-name{font-weight:700;font-size:16px;margin-top:18px}
+.share-logo{height:24px;width:auto;margin:6px auto 0;display:block}
+.share-acts{display:flex;justify-content:center;gap:48px;margin:26px 0 30px}
+.share-acts button{display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;font-size:13px;font-weight:700;color:var(--ink)}
+.share-acts .ic{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#EFE7DD}
+.share-acts .ic svg{width:24px;height:24px}
+.share-acts button:disabled{opacity:.5}
