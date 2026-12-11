@@ -14,8 +14,6 @@ const EVENTS = [
   { date:"2026-12-13", time:"9:00",  end:"10:00", genre:"other",  title:"代々木公園逃走中", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/ryq32tge",
     img:"img/ev-tosochu.jpg", pos:"center 40%", desc:"ハンターから逃げきれるか。公園を走り回るゲーム会です。今回がはじめての開催です。", note:"※ テレビ番組とは関係のない、手作りのイベントです。" },
   { date:"2026-12-19", time:"8:00",  end:"9:00",  genre:"run",    title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/kpvx3fly" },
-  { date:"2026-12-26", time:"8:00",  end:"9:00",  genre:"run",    title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/ur7jd8nv" },
-  { date:"2027-01-02", time:"8:00",  end:"9:00",  genre:"run",    title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/ckw4y5lz" },
   { date:"2027-01-09", time:"8:00",  end:"9:00",  genre:"run",    title:"代々木公園朝ラン", place:"代々木公園 原宿門前の時計台", fee:"無料", luma:"https://luma.com/duzzhj5a" },
   { date:"2027-01-09", time:"17:00", end:"18:00", genre:"other",  title:"HYROX体験会", place:"赤坂 BOND GYM", fee:"4,500円・定員14名", luma:"https://luma.com/yr4uy2h7",
     img:"img/ev-hyrox.jpg", pos:"center", desc:"流行りのHYROXを、ジムのコーチが一から教えます。体力に自信がなくてもOKです。", note:"※ 終わったあとは、行ける人だけでご飯に行きます（参加は自由）。" },
