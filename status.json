@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T16:25:57+00:00",
+ "updated": "2026-12-19T11:27:06+00:00",
  "events": {
   "75pcmd2f": {
    "status": "open",
@@ -34,8 +34,8 @@
    "remaining": 4
   },
   "yr4uy2h7": {
-   "status": "few",
-   "remaining": 2
+   "status": "full",
+   "remaining": 0
   }
  }
 }
